@@ -14,7 +14,7 @@ This repo contains a 3‑phase pipeline to estimate **2D keypoints** on surgical
 # Phase 1 — Synthetic Data Generation
 
 We render scenes with *needle holders* and *tweezers* using BlenderProc and export RGB, HDF5, YOLO‑format keypoints, and a visualization image.
-
+You can find examples of the images with keypoints overlaid in the Synthetic images with ground truth labels folder.
 ---
 
 # Dataset statistics & implemented variations
