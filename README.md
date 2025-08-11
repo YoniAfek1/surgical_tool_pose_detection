@@ -59,7 +59,7 @@ We fine-tuned an Ultralytics YOLO pose model (YOLO11x-Pose). This family provide
 1. Run Phase 2 model on unlabeled surgical videos/frames.
 2. Keep high-confidence predictions only (confidence ≥ 0.8). Save detections every `N` frames (we used N=5) to reduce redundancy.
 3. Convert predictions to YOLO keypoint label files and merge into training set (after deduplication).
-4. Retrain model with combined dataset for 20 epochs. Repeat pseudo-labeling & retraining for 3 rounds.
+4. Retrain model with combined dataset for 50 epochs. Repeat pseudo-labeling & retraining for 3 rounds.
 
 # Results after refinement
 
