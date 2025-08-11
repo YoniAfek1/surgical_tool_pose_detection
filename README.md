@@ -4,10 +4,10 @@
 
 # 2D Pose Estimation for Surgical Instruments Using Synthetic Data and Domain Adaptation
 
-This repo contains a 3‑phase pipeline to estimate **2D keypoints** on surgical instruments:
-1) generate a labeled **synthetic** dataset with BlenderProc,  
-2) **fine‑tune** a YOLO pose model on the synthetic set, and  
-3) **refine** on real, unlabeled surgical video via **pseudo‑labeling**.
+This project includes a 3‑phase pipeline to estimate **2D keypoints** on surgical instruments:
+1) Generate a labeled **synthetic** dataset with BlenderProc,  
+2) **Fine‑tune** a YOLO pose model on the synthetic set, and  
+3) **Refine** on real, unlabeled surgical video via **pseudo‑labeling**.
 
 ---
 
@@ -17,23 +17,12 @@ We render scenes with *needle holders* and *tweezers* using BlenderProc and expo
 You can find examples of the images with keypoints overlaid in the Synthetic images with ground truth labels folder.
 ---
 
-# Dataset statistics & implemented variations
+# Dataset statistics
 
 * Total images generated: **8,000** (80% train, 20% val)
 * Instruments per image: 10% single tweezer, 10% single needle-holder, 80% both
 * Keypoints per instrument: **5**
 * Outputs per sample: RGB image, visualized image, hdf5, pose keypoints txt
-
-### Implemented variations
-
-* **Instrument pose**: random location, rotation, scale
-  * Location: `[-2, 2]` (all axes)
-  * Rotation: `[0, 2π]` (all axes)
-  * Scale: `[0.5, 1.5]`
-* **Lighting**: randomized (POINT, SUN, SPOT, AREA), energy \~200–1000, color RGB in \[0.5–1.0]
-* **Backgrounds**: HDRIs (Polyhaven-style) randomly sampled
-* **Additional objects**: 3–5 primitives (sphere, cone, cylinder, cube, plane, monkey) — simulate clutter
-* **Render noise**: denoiser disabled and lowered sample count to simulate motion/blur artifacts
 
 ---
 
