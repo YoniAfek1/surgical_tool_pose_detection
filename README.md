@@ -9,16 +9,6 @@ This repo contains a 3‑phase pipeline to estimate **2D keypoints** on surgical
 2) **fine‑tune** a YOLO pose model on the synthetic set, and  
 3) **refine** on real, unlabeled surgical video via **pseudo‑labeling**.
 
-## Contents
-- Phase 1 — Synthetic Data Generation
-- Phase 2 — Pose Model Training (synthetic)
-- Phase 3 — Unsupervised Refinement (real videos)
-- Reproducibility (commands & scripts)
-- Environment & dependencies
-- Dataset statistics & implemented variations
-- Downloads (trained weights)
-- Troubleshooting & contact
-
 ---
 
 # Phase 1 — Synthetic Data Generation
@@ -66,14 +56,14 @@ This geometric approach avoids manual annotation and produces stable, repeatable
 
 # Phase 2 — Training 2D Pose Estimator on Synthetic Data
 
-## Model architecture
+### Model architecture
 
 We fine-tuned an Ultralytics YOLO pose model (pose-capable variant). This family provides object-level keypoint estimation with high efficiency and built-in augmentation.
 
 
 # Phase 3 — Model Refinement (Pseudo-labeling on real, unlabeled data)
 
-## Strategy
+### Strategy
 
 1. Run Phase 2 model on unlabeled surgical videos/frames.
 2. Keep high-confidence predictions only (confidence ≥ 0.8). Save detections every `N` frames (we used N=5) to reduce redundancy.
@@ -89,7 +79,7 @@ We fine-tuned an Ultralytics YOLO pose model (pose-capable variant). This family
 
 # Environment & installation
 
-## Python environment
+### Python environment
 
 Create a virtual environment (venv or conda) and install core Python packages:
 
@@ -106,27 +96,36 @@ pip install -r requirements.txt
 blenderproc run synthetic_data_generator.py
 ```
 
-## Run the image prediction code
-```bash
-python predict.py
-```
-
-## Run the image prediction code
-```bash
-python video.py
-```
-
-# Downloads (final model weights & videos)
+## Downloads (final model weights & videos)
 All final trained model weights (both synthetic-only from Phase 2 and refined from Phase 3), as well as example inference videos from each phase, can be downloaded from the following Google Drive folder:
 
 🔗 [Google Drive – Models & Videos](https://drive.google.com/drive/folders/19jxiG_7TiTLIPjc_LbhHRyZUBR4CW0Zd?usp=sharing)
 
+## Run Inference
+Image:
+1. Place the trained YOLO-Pose model and input image in the project folder.
+2. Update paths in `predict.py`:
+   ```python
+   model_path = "model.pt"
+   image_path = "image.png"
+   output_image_path = "output.jpg"
+
+3. Run the image prediction code 
+  ```bash
+  python predict.py
+  ```
 ---
 
+Video:
+1. Place the trained YOLO-Pose model and input video in the project folder.
+2. Update paths in `video.py`:
+   ```python
+   model_path = "model.pt"
+   video_path = "video.mp4"
+   output_video_path = "output.mp4"
 
-# Authors
-
-For questions about the code or reproducing the experiments:
-
-* Shani Angel
-* Yonathan Haber-Afek
+3. Run the video prediction code 
+  ```bash
+  python video.py
+  ```
+---
