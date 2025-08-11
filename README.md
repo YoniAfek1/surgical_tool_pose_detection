@@ -48,7 +48,7 @@ This geometric approach avoids manual annotation and produces stable, repeatable
 
 ### Model architecture
 
-We fine-tuned an Ultralytics YOLO pose model (pose-capable variant). This family provides object-level keypoint estimation with high efficiency and built-in augmentation.
+We fine-tuned an Ultralytics YOLO pose model (YOLO11x-Pose). This family provides object-level keypoint estimation with high efficiency and built-in augmentation.
 
 ---
 
