@@ -87,8 +87,8 @@ for round_num in range(N):
     model_path = base_model_path if round_num == 0 else os.path.join(models_output_dir, prev_model_name, "weights", "best.pt")
     model = YOLO(model_path)
 
-    # video_files = [f for f in os.listdir(video_dir) if f.endswith(".mp4")]
-    video_files = [f for f in os.listdir(video_dir) if f.endswith("4_2_24_B_2_small.mp4")]
+    video_files = [f for f in os.listdir(video_dir) if f.endswith(".mp4")]
+    
     for video_file in video_files:
         full_path = os.path.join(video_dir, video_file)
         print(f"🎥 Processing: {video_file}")
