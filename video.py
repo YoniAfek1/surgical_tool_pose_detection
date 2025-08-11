@@ -35,7 +35,7 @@ while True:
         break
 
     # Run prediction
-    results = model.predict(frame, verbose=False, iou=0.3, conf=0.3)
+    results = model.predict(frame, verbose=False, iou=0.3, conf=0.5)
 
     if len(results) > 0:
         for r in results:
