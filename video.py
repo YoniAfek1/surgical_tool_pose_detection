@@ -8,12 +8,12 @@ video_path = "video.mp4"                # Path to the input video
 output_video_path = "output_video.mp4"  # Path to save the annotated video
 
 # === Check that model and video files exist ===
-assert os.path.exists(model_path), f"❌ Model not found: {model_path}"
-assert os.path.exists(video_path), f"❌ Video not found: {video_path}"
+assert os.path.exists(model_path), f"Model not found: {model_path}"
+assert os.path.exists(video_path), f"Video not found: {video_path}"
 
 # === Load YOLO-Pose model ===
 model = YOLO(model_path)
-print("✅ Model loaded successfully")
+print("Model loaded successfully")
 
 # === Open video ===
 cap = cv2.VideoCapture(video_path)
@@ -24,7 +24,7 @@ fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 out = cv2.VideoWriter(output_video_path, fourcc, fps, (width, height))
 
 frame_count = 0
-print("🔁 Running inference on video...")
+print("Running inference on video...")
 
 # Define connections between keypoints (pairs of indices)
 connections = [(0, 1), (1, 2), (2, 3), (3, 4)]
@@ -67,8 +67,8 @@ while True:
     out.write(frame)
     frame_count += 1
     if frame_count % 100 == 0:
-        print(f"🖼️ Processed frame {frame_count}")
+        print(f"Processed frame {frame_count}")
 
 cap.release()
 out.release()
-print(f"✅ Done! Annotated video saved to: {output_video_path}")
+print(f"Done! Annotated video saved to: {output_video_path}")
