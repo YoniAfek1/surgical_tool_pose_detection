@@ -15,6 +15,7 @@ This project includes a 3‑phase pipeline to estimate **2D keypoints** on surgi
 
 We render scenes with *needle holders* and *tweezers* using BlenderProc and export RGB, HDF5, YOLO‑format keypoints, and a visualization image.
 You can find examples of the images with keypoints overlaid in the Synthetic images with ground truth labels folder.
+
 ---
 
 # Dataset statistics
@@ -49,6 +50,7 @@ This geometric approach avoids manual annotation and produces stable, repeatable
 
 We fine-tuned an Ultralytics YOLO pose model (pose-capable variant). This family provides object-level keypoint estimation with high efficiency and built-in augmentation.
 
+---
 
 # Phase 3 — Model Refinement (Pseudo-labeling on real, unlabeled data)
 
@@ -65,6 +67,7 @@ We fine-tuned an Ultralytics YOLO pose model (pose-capable variant). This family
 * Measured gains on pose metrics: increases in mAP\@50(P) and mAP\@50–95(P), and improved precision/recall curves after refinement.
 * Remaining failures: some misclassifications, missed detections under heavy occlusion, and occasional inaccurate keypoints.
 
+---
 
 # Environment & installation
 
