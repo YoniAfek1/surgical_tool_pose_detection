@@ -8,12 +8,12 @@ image_path = "image.png"                # Path to the input image
 output_image_path = "output_image.jpg"  # Path to save the annotated image
 
 # === Check that model and image files exist ===
-assert os.path.exists(model_path), f"❌ Model not found: {model_path}"
-assert os.path.exists(image_path), f"❌ Image not found: {image_path}"
+assert os.path.exists(model_path), f"Model not found: {model_path}"
+assert os.path.exists(image_path), f"Image not found: {image_path}"
 
 # === Load YOLO-Pose model ===
 model = YOLO(model_path)
-print("✅ Model loaded successfully")
+print("Model loaded successfully")
 
 # === Read the image ===
 frame = cv2.imread(image_path)
@@ -52,4 +52,5 @@ if len(results) > 0:
 
 # === Save the annotated image ===
 cv2.imwrite(output_image_path, frame)
-print(f"✅ Done! Annotated image saved to: {output_image_path}")
+print(f"Done! Annotated image saved to: {output_image_path}")
+
