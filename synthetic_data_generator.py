@@ -22,7 +22,7 @@ from sklearn.cluster import KMeans
 # Configuration
 # =========================
 class Config:
-    NUM_IMAGES = 3
+    NUM_IMAGES = 10
 
     # Resources
     RESOURCES_DIR = "/datashare/project/"
