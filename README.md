@@ -84,7 +84,6 @@ pip install -r requirements.txt
 
 ## Run the synthetic data generator
 ```bash
-# run BlenderProc script: change -n to desired #images
 blenderproc run synthetic_data_generator.py
 ```
 
