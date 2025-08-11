@@ -102,7 +102,7 @@ Image:
    image_path = "image.png"
    output_image_path = "output.jpg"
 
-3. Run the image prediction code 
+3. Run the image prediction code:
   ```bash
   python predict.py
   ```
@@ -116,7 +116,7 @@ Video:
    video_path = "video.mp4"
    output_video_path = "output.mp4"
 
-3. Run the video prediction code 
+3. Run the video prediction code:
   ```bash
   python video.py
   ```
