@@ -83,7 +83,6 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 ## Run the synthetic data generator
-```bash
 blenderproc run synthetic_data_generator.py
 ```
 
